@@ -1,5 +1,6 @@
 package mapper;
 
+import entity.GitHubEvent;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -78,5 +79,12 @@ class GitHubEventMapperTest {
 
   @Test
   void toGitHubEvent() {
+    GitHubEvent gitHubEvent = GitHubEventMapper.toGitHubEvent(secondRaw);
+
+    assertNotNull(gitHubEvent);
+    assertEquals("PushEvent", gitHubEvent.type().getExplicitEventType());
+    assertEquals("RunAtTekky", gitHubEvent.actor());
+    assertEquals("RunAtTekky/advent-of-code", gitHubEvent.repoName());
+    assertEquals("refs/heads/testing", gitHubEvent.payloadRef());
   }
 }
