@@ -6,6 +6,8 @@ public enum EventType {
   PUSH_EVENT("PushEvent"),
   PUBLIC_EVENT("PublicEvent"),
   CREATE_EVENT("CreateEvent"),
+  DELETE_EVENT("DeleteEvent"),
+  PULL_REQUEST_EVENT("PullRequestEvent"),
   ;
 
   private final String explicitEventType;

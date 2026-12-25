@@ -9,7 +9,6 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
-import java.util.ArrayList;
 import java.util.List;
 
 public class FetchGitHubActivity {
@@ -65,7 +64,6 @@ public class FetchGitHubActivity {
   private List<GitHubEvent> convertToReadableEvents(String response) {
     List<String> rawEvents = GitHubEventMapper.extractEvents(response);
 
-    if (rawEvents == null) return new ArrayList<>();
     return rawEvents.stream()
             .map(GitHubEventMapper::toGitHubEvent)
             .toList();
