@@ -8,6 +8,7 @@ public enum EventType {
   CREATE_EVENT("CreateEvent"),
   DELETE_EVENT("DeleteEvent"),
   PULL_REQUEST_EVENT("PullRequestEvent"),
+  UNKNOWN_EVENT("UnknownEvent"),
   ;
 
   private final String explicitEventType;
@@ -24,6 +25,6 @@ public enum EventType {
     return Arrays.stream(values())
             .filter(e -> e.explicitEventType.equals(s))
             .findFirst()
-            .orElseThrow();
+            .orElse(UNKNOWN_EVENT);
   }
 }

@@ -1,5 +1,6 @@
 package network;
 
+import entity.EventType;
 import entity.GitHubEvent;
 import mapper.GitHubEventMapper;
 
@@ -61,6 +62,10 @@ public class FetchGitHubActivity {
       throw new RuntimeException(e);
     }
 
+    if (response.statusCode() != 200) {
+      throw new RuntimeException("Fetch call failed for username: " + username);
+    }
+
     return convertToReadableEvents(response.body());
   }
 
@@ -69,6 +74,7 @@ public class FetchGitHubActivity {
 
     return rawEvents.stream()
             .map(GitHubEventMapper::toGitHubEvent)
+            .filter(event -> event.type() != EventType.UNKNOWN_EVENT)
             .toList();
   }
 }
