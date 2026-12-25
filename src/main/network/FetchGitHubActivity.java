@@ -1,17 +1,18 @@
 package network;
 
 import java.io.IOException;
-import java.io.UncheckedIOException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.time.Duration;
 
 public class FetchGitHubActivity {
 
-  private final String username;
-  private HttpClient httpClient;
-  private HttpResponse<String> response;
+  private String username;
+  private static final HttpClient CLIENT = HttpClient.newBuilder()
+          .connectTimeout(Duration.ofSeconds(10))
+          .build();
 
   public FetchGitHubActivity() {
     this("RunAtTekky");
@@ -21,35 +22,37 @@ public class FetchGitHubActivity {
     this.username = username;
   }
 
-  public String fetchRecentActivity() {
-    String res = callApi();
-    return "This is the recent activity\n" + res;
+  public String getUsername() {
+    return username;
   }
 
-  private String callApi() {
-    String apiUrl = String.format("https://api.github.com/users/%s/events", this.username);
+  public void setUsername(String username) {
+    this.username = username;
+  }
 
-    try {
-      httpClient = HttpClient.newHttpClient();
-    } catch (UncheckedIOException e) {
-      throw new IllegalStateException(e);
-    }
+  public String fetchRecentActivity() {
+    return fetchRecentActivity(username);
+  }
+
+  public String fetchRecentActivity(String username) {
+    return fetchGitHubEventsForUser(username);
+  }
+
+  private String fetchGitHubEventsForUser(String username) {
+    String gitHubEventsApi = String.format("https://api.github.com/users/%s/events", username);
 
     HttpRequest request = HttpRequest.newBuilder()
-            .uri(URI.create(apiUrl))
+            .uri(URI.create(gitHubEventsApi))
             .header("Accept", "application/json")
             .GET()
             .build();
 
-
+    HttpResponse<String> response;
     try {
-      response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+      response = CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
     } catch (IOException | InterruptedException e) {
       throw new RuntimeException(e);
     }
-
-    System.out.println("Status: " + response.statusCode());
-    System.out.println("Body: " + response.body());
 
     return response.body();
   }
