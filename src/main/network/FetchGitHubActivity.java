@@ -34,9 +34,16 @@ public class FetchGitHubActivity {
     this.username = username;
   }
 
-  public List<GitHubEvent> fetchRecentActivity() {
-    return fetchRecentActivity(username);
+  public List<String> fetchActivity() {
+    return fetchActivity(username);
   }
+
+  public List<String> fetchActivity(String username) {
+    return fetchRecentActivity(username).stream()
+            .map(GitHubEvent::toMessage)
+            .toList();
+  }
+
 
   public List<GitHubEvent> fetchRecentActivity(String username) {
     return fetchGitHubEventsForUser(username);
