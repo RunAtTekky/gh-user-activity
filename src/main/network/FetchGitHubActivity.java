@@ -1,6 +1,7 @@
 package network;
 
 import entity.GitHubEvent;
+import mapper.GitHubEventMapper;
 
 import java.io.IOException;
 import java.net.URI;
@@ -8,6 +9,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.List;
 
 public class FetchGitHubActivity {
@@ -61,7 +63,11 @@ public class FetchGitHubActivity {
   }
 
   private List<GitHubEvent> convertToReadableEvents(String response) {
-    // TODO: Implement conversion from response body to List of GitHub Events
-    return null;
+    List<String> rawEvents = GitHubEventMapper.extractEvents(response);
+
+    if (rawEvents == null) return new ArrayList<>();
+    return rawEvents.stream()
+            .map(GitHubEventMapper::toGitHubEvent)
+            .toList();
   }
 }
