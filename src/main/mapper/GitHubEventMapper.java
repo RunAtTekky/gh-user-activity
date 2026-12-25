@@ -50,6 +50,9 @@ public class GitHubEventMapper {
 
   // TODO: Extract property value
   private static String extractProperty(String rawEvent, String prop) {
-    return null;
+    int idx = rawEvent.indexOf(prop);
+    int end = rawEvent.indexOf(",", idx);
+
+    return rawEvent.substring(idx + prop.length(), end).replace("\"", "").trim();
   }
 }
