@@ -1,5 +1,6 @@
 package mapper;
 
+import entity.EventType;
 import entity.GitHubEvent;
 
 import java.util.ArrayList;
@@ -33,8 +34,22 @@ public class GitHubEventMapper {
     return -1;
   }
 
-  // TODO: Implement conversion to GitHubEvent from single rawEvent
+  private static final String FIELD_TYPE = "\"type\":";
+  private static final String FIELD_ACTOR = "\"login\":";
+  private static final String FIELD_REPO_NAME = "\"name\":";
+  private static final String FIELD_REF = "\"ref\":";
+
   public static GitHubEvent toGitHubEvent(String rawEvent) {
+    String type = extractProperty(rawEvent, FIELD_TYPE);
+    String actor = extractProperty(rawEvent, FIELD_ACTOR);
+    String repoName = extractProperty(rawEvent, FIELD_REPO_NAME);
+    String ref = extractProperty(rawEvent, FIELD_REF);
+
+    return new GitHubEvent(EventType.parseEventType(type), actor, repoName, ref);
+  }
+
+  // TODO: Extract property value
+  private static String extractProperty(String rawEvent, String prop) {
     return null;
   }
 }

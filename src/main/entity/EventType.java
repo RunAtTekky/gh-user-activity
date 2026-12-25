@@ -1,5 +1,7 @@
 package entity;
 
+import java.util.Arrays;
+
 public enum EventType {
   PUSH_EVENT("PushEvent"),
   PUBLIC_EVENT("PublicEvent"),
@@ -14,5 +16,12 @@ public enum EventType {
 
   public String getExplicitEventType() {
     return explicitEventType;
+  }
+
+  public static EventType parseEventType(String s) {
+    return Arrays.stream(values())
+            .filter(e -> e.explicitEventType.equals(s))
+            .findFirst()
+            .orElseThrow();
   }
 }
