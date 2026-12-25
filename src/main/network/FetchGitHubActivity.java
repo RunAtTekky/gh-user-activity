@@ -1,11 +1,14 @@
 package network;
 
+import entity.GitHubEvent;
+
 import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
+import java.util.List;
 
 public class FetchGitHubActivity {
 
@@ -30,15 +33,15 @@ public class FetchGitHubActivity {
     this.username = username;
   }
 
-  public String fetchRecentActivity() {
+  public List<GitHubEvent> fetchRecentActivity() {
     return fetchRecentActivity(username);
   }
 
-  public String fetchRecentActivity(String username) {
+  public List<GitHubEvent> fetchRecentActivity(String username) {
     return fetchGitHubEventsForUser(username);
   }
 
-  private String fetchGitHubEventsForUser(String username) {
+  private List<GitHubEvent> fetchGitHubEventsForUser(String username) {
     String gitHubEventsApi = String.format("https://api.github.com/users/%s/events", username);
 
     HttpRequest request = HttpRequest.newBuilder()
@@ -54,6 +57,11 @@ public class FetchGitHubActivity {
       throw new RuntimeException(e);
     }
 
-    return response.body();
+    return convertToReadableEvents(response.body());
+  }
+
+  private List<GitHubEvent> convertToReadableEvents(String response) {
+    // TODO: Implement conversion from response body to List of GitHub Events
+    return null;
   }
 }
