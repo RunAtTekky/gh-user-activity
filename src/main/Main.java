@@ -8,5 +8,9 @@ void main(String[] args) {
     fetchGitHubActivity.setUsername(args[0]);
   }
 
-  System.out.println(fetchGitHubActivity.fetchActivity());
+  prettyPrint(fetchGitHubActivity.fetchActivity());
+}
+
+static void prettyPrint(List<String> messages) {
+  messages.forEach(System.out::println);
 }
