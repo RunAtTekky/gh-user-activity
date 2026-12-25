@@ -48,7 +48,6 @@ public class GitHubEventMapper {
     return new GitHubEvent(EventType.parseEventType(type), actor, repoName, ref);
   }
 
-  // TODO: Extract property value
   private static String extractProperty(String rawEvent, String prop) {
     int idx = rawEvent.indexOf(prop);
     int end = rawEvent.indexOf(",", idx);
